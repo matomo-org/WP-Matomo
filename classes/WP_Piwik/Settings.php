@@ -78,6 +78,8 @@ class Settings {
 		'cookie_allowlist'        => 'check_cookie_allowlist',
 		'piwik_mode'              => 'check_piwik_mode',
 		'force_protocol'          => 'check_force_protocol',
+		'dashboard_widget'        => 'check_stats_range',
+		'perpost_stats'           => 'check_stats_range',
 		'plugin_display_name'     => 'prepare_plugin_display_name',
 		'track_cdnurl'            => 'check_cdn_url',
 		'track_cdnurlssl'         => 'check_cdn_url',
@@ -635,6 +637,37 @@ class Settings {
 	public function check_force_protocol( $value ) {
 		if ( ! is_string( $value ) || ! array_key_exists( $value, $this->get_force_protocol_options() ) ) {
 			return $this->get_global_option( 'force_protocol' );
+		}
+		return $value;
+	}
+
+	/**
+	 * Get the time ranges the settings page offers for the dashboard and per post statistics
+	 *
+	 * @return array range key => descriptive range name
+	 */
+	public function get_stats_range_options() {
+		return array(
+			'disabled'  => __( 'Disabled', 'wp-piwik' ),
+			'yesterday' => __( 'Yesterday', 'wp-piwik' ),
+			'today'     => __( 'Today', 'wp-piwik' ),
+			'last30'    => __( 'Last 30 days', 'wp-piwik' ),
+			'last60'    => __( 'Last 60 days', 'wp-piwik' ),
+			'last90'    => __( 'Last 90 days', 'wp-piwik' ),
+		);
+	}
+
+	/**
+	 * Reject a statistics time range the settings page does not offer.
+	 *
+	 * @param mixed  $value new time range
+	 * @param array  $in configuration set
+	 * @param string $key setting the time range belongs to
+	 * @return mixed time range
+	 */
+	public function check_stats_range( $value, $in, $key ) {
+		if ( ! is_string( $value ) || ! array_key_exists( $value, $this->get_stats_range_options() ) ) {
+			return $this->get_global_option( $key );
 		}
 		return $value;
 	}

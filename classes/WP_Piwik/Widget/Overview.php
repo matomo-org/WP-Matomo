@@ -14,7 +14,7 @@ class Overview extends \WP_Piwik\Widget {
 			'date'        => isset( $params['date'] ) ? $params['date'] : $time_settings['date'],
 			'description' => $time_settings['description'],
 		);
-		$this->title     = ! $this->is_shortcode ? $prefix . __( 'Overview', 'wp-piwik' ) . ' (' . ( 'dashboard' === $this->page_id ? $this->range_name() : $time_settings['description'] ) . ')' : ( $params['title'] ? $params['title'] : '' );
+		$this->title     = ! $this->is_shortcode ? $prefix . __( 'Overview', 'wp-piwik' ) . ' (' . ( 'dashboard' === $this->page_id ? esc_html( $this->range_name() ) : $time_settings['description'] ) . ')' : ( $params['title'] ? $params['title'] : '' );
 		$this->method    = 'VisitsSummary.get';
 	}
 

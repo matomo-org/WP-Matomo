@@ -237,14 +237,7 @@ class Settings extends \WP_Piwik\Admin {
 			$this->show_select(
 				'dashboard_widget',
 				__( 'Dashboard overview', 'wp-piwik' ),
-				array(
-					'disabled'  => __( 'Disabled', 'wp-piwik' ),
-					'yesterday' => __( 'Yesterday', 'wp-piwik' ),
-					'today'     => __( 'Today', 'wp-piwik' ),
-					'last30'    => __( 'Last 30 days', 'wp-piwik' ),
-					'last60'    => __( 'Last 60 days', 'wp-piwik' ),
-					'last90'    => __( 'Last 90 days', 'wp-piwik' ),
-				),
+				self::$settings->get_stats_range_options(),
 				__( 'Enable WP-Matomo dashboard widget &quot;Overview&quot;.', 'wp-piwik' )
 			);
 
@@ -268,14 +261,7 @@ class Settings extends \WP_Piwik\Admin {
 			$this->show_select(
 				'perpost_stats',
 				__( 'Show per post stats', 'wp-piwik' ),
-				array(
-					'disabled'  => __( 'Disabled', 'wp-piwik' ),
-					'yesterday' => __( 'Yesterday', 'wp-piwik' ),
-					'today'     => __( 'Today', 'wp-piwik' ),
-					'last30'    => __( 'Last 30 days', 'wp-piwik' ),
-					'last60'    => __( 'Last 60 days', 'wp-piwik' ),
-					'last90'    => __( 'Last 90 days', 'wp-piwik' ),
-				),
+				self::$settings->get_stats_range_options(),
 				__( 'Show stats about single posts at the post edit admin page.', 'wp-piwik' )
 			);
 

@@ -1015,6 +1015,58 @@ class SettingsTest extends WP_Piwik_TestCase {
 		);
 	}
 
+	/**
+	 * @dataProvider get_stats_ranges_the_settings_page_offers
+	 */
+	public function test_apply_changes_should_store_a_stats_range_the_settings_page_offers( $key, $range ) {
+		$this->log_in_as_a_user_who_may_publish_script();
+
+		$settings = $this->create_settings();
+
+		$settings->apply_changes( [ $key => $range ] );
+
+		$this->assertSame( $range, $settings->get_global_option( $key ) );
+	}
+
+	public function get_stats_ranges_the_settings_page_offers() {
+		$cases = [];
+		foreach ( [ 'dashboard_widget', 'perpost_stats' ] as $key ) {
+			foreach ( [ 'disabled', 'yesterday', 'today', 'last30', 'last60', 'last90' ] as $range ) {
+				$cases[ $key . ' ' . $range ] = [ $key, $range ];
+			}
+		}
+		return $cases;
+	}
+
+	/**
+	 * @dataProvider get_stats_ranges_the_settings_page_does_not_offer
+	 */
+	public function test_apply_changes_should_reject_a_stats_range_the_settings_page_does_not_offer( $key, $range ) {
+		$this->log_in_as_a_user_who_may_publish_script();
+
+		$settings = $this->create_settings( [ $key => 'last30' ] );
+
+		$settings->apply_changes( [ $key => $range ] );
+
+		$this->assertSame( 'last30', $settings->get_global_option( $key ) );
+	}
+
+	public function get_stats_ranges_the_settings_page_does_not_offer() {
+		return [
+			'dashboard_widget unknown range' => [ 'dashboard_widget', 'last7' ],
+			'dashboard_widget array'         => [ 'dashboard_widget', [ 'last30' ] ],
+			'perpost_stats unknown range'    => [ 'perpost_stats', 'last7' ],
+			'perpost_stats array'            => [ 'perpost_stats', [ 'last30' ] ],
+		];
+	}
+
+	public function test_get_stats_range_options_should_offer_the_ranges_of_the_settings_page() {
+		$this->assertSame(
+			[ 'disabled', 'yesterday', 'today', 'last30', 'last60', 'last90' ],
+			array_keys( $this->create_settings()->get_stats_range_options() )
+		);
+	}
+
 	private function log_in_as_a_user_who_may_publish_script() {
 		$user_id = self::factory()->user->create( [ 'role' => 'administrator' ] );
 		if ( is_multisite() ) {

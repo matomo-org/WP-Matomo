@@ -25,7 +25,7 @@ class Post extends \WP_Piwik\Widget {
 			'pageUrl'     => $page_url,
 			'description' => $time_settings['description'],
 		);
-		$this->title     = $prefix . esc_html__( 'Overview', 'wp-piwik' ) . ' (' . $this->parameter['date'] . ')';
+		$this->title     = $prefix . esc_html__( 'Overview', 'wp-piwik' ) . ' (' . esc_html( $this->parameter['date'] ) . ')';
 		$this->method    = 'Actions.getPageUrl';
 	}
 
